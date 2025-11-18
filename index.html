@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeKlamsi - Конфиги для Standoff 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .logo {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            letter-spacing: 3px;
+            position: relative;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            color: #909090;
+            max-width: 600px;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: #e0e0e0;
+            border: 1px solid #555;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 2s ease-out 1.5s both;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #888;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .background-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 80%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            left: 70%;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            top: 15%;
+            left: 85%;
+            animation-delay: -7s;
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(80, 80, 80, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(80, 80, 80, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        .message {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(30, 30, 30, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #444;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            z-index: 20;
+            animation: messageAppear 0.5s ease-out forwards;
+        }
+
+        .message h2 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .message p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            background: rgba(50, 50, 50, 0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #555;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .close-btn {
+            background: #444;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .close-btn:hover {
+            background: #555;
+        }
+
+        .telegram-btn {
+            background: #2AABEE;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 200px;
+            font-weight: 500;
+        }
+
+        .telegram-btn:hover {
+            background: #229ED9;
+        }
+
+        .telegram-btn::before {
+            content: "✈️";
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-15px, 10px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(10px, -15px) rotate(3deg);
+            }
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .message {
+                width: 90%;
+                padding: 1.5rem;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-lines"></div>
+    
+    <div class="background-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="logo">VIBEKLAMSI</h1>
+        <p class="tagline">Элегантность в каждой детали</p>
+        <p class="description">Мы создаем уникальные цифровые решения, сочетающие современный дизайн и передовые технологии. Наш подход - минимализм, функциональность и стиль.</p>
+        <button class="cta-button" id="mainButton">Начать путешествие</button>
+    </div>
+
+    <div class="message" id="message">
+        <h2>VibeKlamsi - конфиги для Standoff 2</h2>
+        <p>Мои конфиги помогут улучшить ваш игровой опыт в Standoff 2. С ними ваша игра станет стабильнее, а прицеливание - точнее.</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>Улучшенный FPS</h3>
+                <p>Плавный геймплей без лагов</p>
+            </div>
+            <div class="feature">
+                <h3>Точный прицел</h3>
+                <p>Лучшие настройки прицеливания</p>
+            </div>
+            <div class="feature">
+                <h3>Оптимизация</h3>
+                <p>Идеальная работа на любом устройстве</p>
+            </div>
+        </div>
+        
+        <p>С нашими конфигами вы сможете полностью раскрыть свой потенциал в Standoff 2 и достичь новых высот в игре!</p>
+        
+        <div class="button-group">
+            <button class="telegram-btn" id="telegramButton">ТЕЛЕГРАММ КАНАЛ</button>
+            <button class="close-btn" id="closeButton">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainButton = document.getElementById('mainButton');
+            const message = document.getElementById('message');
+            const closeButton = document.getElementById('closeButton');
+            const telegramButton = document.getElementById('telegramButton');
+            const container = document.querySelector('.container');
+            
+            mainButton.addEventListener('click', function() {
+                container.style.opacity = '0';
+                container.style.transform = 'translateY(-20px)';
+                
+                setTimeout(function() {
+                    container.style.display = 'none';
+                    message.style.display = 'block';
+                }, 500);
+            });
+            
+            closeButton.addEventListener('click', function() {
+                message.style.display = 'none';
+                container.style.display = 'block';
+                
+                setTimeout(function() {
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }, 50);
+            });
+            
+            telegramButton.addEventListener('click', function() {
+                window.open('https://t.me/vibecheat', '_blank');
+            });
+            
+            // Анимация при наведении на кнопку
+            mainButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            mainButton.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
